@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>销售交期进度状态</title>
+    <link rel="stylesheet" href="u9.css">
+    <script src="u9js.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="header-title">
+                <h2>销售交期进度状态</h2>
+                <span class="subtitle">即将到交货日期且尚未完成出货的销售订单</span>
+            </div>
+            <div class="header-time">数据更新时间：2026-08-25 14:39</div>
+        </div>
+        
+        <!-- 统计卡片 -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-label">待发货订单</div>
+                <div class="stat-value blue" id="stat-pending">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">已逾期</div>
+                <div class="stat-value red" id="stat-overdue">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">3天内到期</div>
+                <div class="stat-value orange" id="stat-3days">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">7天内到期</div>
+                <div class="stat-value dark" id="stat-7days">0</div>
+            </div>
+        </div>
+        
+        <!-- 搜索栏 -->
+        <div class="search-bar">
+            <div class="search-item">
+                <label>关键词</label>
+                <input type="text" id="keyword" placeholder="销售订单号 / 业务员 / 客户">
+            </div>
+            <div class="search-item">
+                <label>客户</label>
+                <input type="text" id="supplier" placeholder="输入客户名">
+            </div>
+            <div class="search-item">
+                <label>状态</label>
+                <select id="status">
+                    <option value="">全部</option>
+                    <option value="OVERDUE">已逾期</option>
+                    <option value="WARNING">三天内到期</option>
+                    <option value="WARNING">七天内到期</option>
+                </select>
+            </div>
+            <div class="search-item">
+                <label>交货日期</label>
+                <div class="date-range">
+                    <input type="date" id="dateFrom">
+                    <span>至</span>
+                    <input type="date" id="dateTo">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="handleSearch()">查询</button>
+            <button class="btn btn-default" onclick="handleReset()">重置</button>
+        </div>
+        
+        <!-- 表格区 -->
+        <div class="table-section">
+            <div class="table-header">
+                <div class="table-title">
+                    <strong>销售订单</strong>
+                    <span class="count" id="table-count">共 0 条</span>
+                </div>
+                <div class="table-hint">仅展示未完全出货订单</div>
+            </div>
+            <div id="table-container">
+                <div class="loading">数据加载中...</div>
+            </div>
+            <div class="pagination" id="pagination">
+                <div class="pagination-info" id="page-info">共 0 条，第 1/1 页</div>
+                <div class="pagination-pages" id="page-buttons"></div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>
